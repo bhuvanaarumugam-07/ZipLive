@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZipLive - Deploy Your Website</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;background:#060b16;color:white;min-height:100vh}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:20px 40px;border-bottom:1px solid rgba(255,255,255,0.08)}
+  .logo{font-family:'Outfit';font-size:22px;font-weight:800}
+  .logo span{color:#00d4ff}
+  .nav-right{font-size:13px;color:#a8bdd3;display:flex;gap:20px;align-items:center}
+  .nav-btn{background:white;color:black;padding:8px 16px;border-radius:20px;font-weight:600;font-size:13px;border:none;cursor:pointer}
+  .main{display:flex;max-width:1100px;margin:0 auto;padding:50px 30px;gap:50px;align-items:center}
+  .left{flex:1}
+  .badge{background:rgba(0,212,255,0.12);color:#00d4ff;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600;display:inline-block}
+  .left h1{font-family:'Outfit';font-size:48px;line-height:1.1;margin:18px 0;font-weight:800}
+  .left h1 span{background:linear-gradient(90deg,#00d4ff,#7b61ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .left p{color:#a8bdd3;line-height:1.6;font-size:15px}
+  .stats{display:flex;gap:30px;margin-top:30px}
+  .stats b{font-family:'Outfit';font-size:22px;display:block}
+  .stats span{color:#7e93a8;font-size:12px}
+  .card{flex:1;background:#0f1a2e;border:1px solid #22344f;border-radius:18px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,0.4)}
+  .card h2{font-family:'Outfit';font-size:21px}
+  .card .sub{color:#8aa0b8;font-size:13px;margin:6px 0 20px}
+  label{font-size:12px;font-weight:600;letter-spacing:0.5px;color:#cbd5e1;display:block;margin:16px 0 8px}
+  input[type="text"]{width:100%;padding:13px;border-radius:10px;background:#060b16;border:1px solid #2a4a6b;color:white;outline:none;font-size:14px}
+  input[type="text"]:focus{border-color:#00d4ff}
+  .drop{border:2px dashed #2a4a6b;border-radius:12px;padding:22px;text-align:center;background:#060b16}
+  .drop b{color:#00d4ff;font-size:14px}
+  .drop p{color:#7e93a8;font-size:12px;margin-top:4px}
+  small{color:#7e93a8;font-size:11px;display:block;margin-top:10px}
+  button{width:100%;padding:14px;margin-top:20px;background:white;color:black;border:none;border-radius:10px;font-family:'Outfit';font-weight:700;font-size:15px;cursor:pointer}
+  button:hover{background:#00d4ff}
+  #result{margin-top:14px;font-size:13px;text-align:center;word-break:break-all}
+  @media(max-width:800px){.main{flex-direction:column}.left h1{font-size:34px}.nav{padding:15px 20px}}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="logo">ZIP<span>LIVE</span></div>
+  <div class="nav-right"><span>Features</span><span>Docs</span><button class="nav-btn">Get Started</button></div>
+</div>
+
+<div class="main">
+  <div class="left">
+    <div class="badge">ZIP TO LIVE IN SECONDS</div>
+    <h1>Drop Your ZIP.<br><span>Go Live Instantly.</span></h1>
+    <p>Just give a name and drop your ZIP file. ZipLive will host it, give you a live link and make it shareable anywhere.</p>
+    <div class="stats">
+      <div><b>10 MB</b><span>Max Upload</span></div>
+      <div><b>100%</b><span>Free Forever</span></div>
+      <div><b>Instant</b><span>Live Link</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Deploy Your Site</h2>
+    <p class="sub">Upload your project and go live instantly.</p>
+    <label>WEBSITE NAME</label>
+    <input type="text" id="siteName" placeholder="e.g. my-portfolio">
+    <label>UPLOAD PROJECT</label>
+    <div class="drop">
+      <b>Choose ZIP File</b>
+      <p>Drag & Drop or Click to Browse</p>
+      <input type="file" id="zipFile" accept=".zip" style="margin-top:10px">
+    </div>
+    <small>Must contain index.html in root folder. Max 10 MB.</small>
+    <button onclick="publish()">Publish Website - It's Free</button>
+    <p id="result"></p>
+  </div>
+</div>
+
+<script>
+async function publish(){
+  let name = document.getElementById("siteName").value;
+  let file = document.getElementById("zipFile").files[0];
+  if(!name || !file){ alert("Name um ZIP um kudu dah!"); return; }
+  let formData = new FormData();
+  formData.append("siteName", name);
+  formData.append("zipFile", file);
+  let res = await fetch("/upload", {method:"POST", body: formData});
+  let data = await res.json();
+  document.getElementById("result").innerHTML = "Your site is LIVE! Link: " + data.hostUrl;
+}
+</script>
+</body>
+</html>
